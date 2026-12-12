@@ -1,0 +1,14 @@
+# HTTPS for agoracd.com; www goes to the bare domain.
+agoracd.com {
+	encode zstd gzip
+	request_body {
+		max_size 2MB
+	}
+	reverse_proxy agora:8080 {
+		flush_interval -1
+	}
+}
+
+www.agoracd.com {
+	redir https://agoracd.com{uri} permanent
+}
