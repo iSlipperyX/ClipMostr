@@ -65,6 +65,8 @@ UNKNOWN = {"claude": (10.0, 50.0), "gemini": (2.0, 12.0)}
 
 _lock = threading.RLock()
 _local = threading.local()
+# Callables told each Call as it's counted (watch() adds one): the web server bills each job for the AI it used.
+_listeners: list = []
 
 
 @dataclass
@@ -216,6 +218,11 @@ def note(provider: str, model: str, tokens_in: int = 0, tokens_out: int = 0, *, 
     usd, guess = cost(provider, model, int(tokens_in or 0), int(tokens_out or 0), day)
     call = Call(provider, model or "?", int(tokens_in or 0), int(tokens_out or 0), usd, guess)
     _local.last = call
+    for listener in list(_listeners):
+        try:
+            listener(call)
+        except Exception:  # noqa: BLE001 - a listener never costs an answer
+            pass
     try:
         target = file or path()
         with _lock, _file_lock(target):
@@ -232,6 +239,25 @@ def note(provider: str, model: str, tokens_in: int = 0, tokens_out: int = 0, *, 
     except Exception:  # noqa: BLE001 - see the docstring
         pass
     return call
+
+
+@contextmanager
+def watch():
+    """Every Call counted (in any thread) while the `with` lasts, as a list that fills as they come:
+
+        with usage.watch() as calls:
+            make_the_video()
+        spent = sum(c.usd for c in calls)
+    """
+    calls: list[Call] = []
+    _listeners.append(calls.append)
+    try:
+        yield calls
+    finally:
+        try:
+            _listeners.remove(calls.append)
+        except ValueError:
+            pass
 
 
 def last() -> Call | None:

@@ -45,6 +45,7 @@ def build_parser() -> argparse.ArgumentParser:
            "Quality check: ytclip qc --help\nWhat's working: ytclip results --help\n"
            "Local AI (no key, offline): ytclip local-ai --help\n"
            "Sports recap reel: ytclip sports-montage --help\n"
+           "Video web server: ytclip serve --help\n"
            "TikTok posting: ytclip posting --help\nClear out space: ytclip clean --help\n"
            "Check this install's libraries: ytclip self-test",
     formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -2199,6 +2200,10 @@ def main(argv: list[str] | None = None) -> int:
         return run_create(argv[1:])
     if argv[:1] == ["studio"]:
         return run_studio(argv[1:])
+    if argv[:1] == ["serve"]:  # the video web server (ytclip/server/)
+        from .server.cli import main as serve
+
+        return serve(argv[1:])
     if argv[:1] == ["report"]:
         return run_report(argv[1:])
     if argv[:1] == ["whisper-test"]:

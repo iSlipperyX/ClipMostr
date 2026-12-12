@@ -51,12 +51,15 @@ search = ["onnxruntime>=1.17"]
 search-directml = ["onnxruntime-directml>=1.17; sys_platform == 'win32'"]
 search-cuda = ["onnxruntime-gpu>=1.19; sys_platform != 'darwin'"]
 build = ["pyinstaller>=6.10"]
+# The video web server (ytclip serve; ytclip/server/): FastAPI under uvicorn, Stripe for credit packs. Install
+# with the Studio's extras: pip install -e ".[server,creator,studio]"
+server = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "stripe>=17.1"]
 # ClipMonster for Mac (ytclip/mac/; packaging/build_mac.py): pip install -e ".[mac]" on a Mac. Its API keys and
 # its key for each PC go in the Keychain, and Deno (for YouTube) comes with it; whisper.cpp stands in for
 # faster-whisper, and Playwright (posting, on the PC) isn't used.
 mac = ["keyring>=24", "deno>=2.4"]
 # (html5lib builds the tree a browser builds: the Studio's article reader is checked against it.)
-test = ["pytest>=8.2", "html5lib>=1.1"]
+test = ["pytest>=8.2", "html5lib>=1.1", "httpx>=0.27"]
 
 [project.scripts]
 ytclip = "ytclip.cli:main"
@@ -72,8 +75,11 @@ testpaths = ["tests"]
 packages = ["ytclip", "ytclip.gui", "ytclip.posting", "ytclip.posting.tiktok", "ytclip.intelligence",
             "ytclip.vision", "ytclip.audio", "ytclip.rendering", "ytclip.compliance",
             "ytclip.creator", "ytclip.telegram", "ytclip.remote", "ytclip.mac", "ytclip.sportsdesk",
-            "ytclip.research", "ytclip.studio", "ytclip.editor"]
-package-data = { ytclip = ["fonts/*.ttf", "fonts/licenses/*.txt"] }
+            "ytclip.research", "ytclip.studio", "ytclip.editor", "ytclip.server"]
+
+[tool.setuptools.package-data]
+ytclip = ["fonts/*.ttf", "fonts/licenses/*.txt"]
+"ytclip.server" = ["web/*.html", "web/static/*", "web/static/brand/*"]
 
 [tool.setuptools.dynamic]
 version = { attr = "ytclip.__version__" }  # single source of truth; release.py bumps it

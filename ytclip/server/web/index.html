@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Agora: AI videos, made to order</title>
+  <meta name="description" content="Describe a video, get a finished, narrated, captioned MP4 in minutes.">
+  <meta name="theme-color" content="#0b0c12">
+  <meta property="og:title" content="Agora: AI videos, made to order">
+  <meta property="og:description" content="Describe a video, get a finished, narrated, captioned MP4 in minutes.">
+  <meta property="og:image" content="/static/brand/og-image.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/static/brand/agora-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/static/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/" aria-label="Home"><img class="logo-dark" src="/static/brand/agora-logo.svg" alt="Agora"><img class="logo-light" src="/static/brand/agora-logo-light.svg" alt="Agora"></a>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="top-right">
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch light and dark" title="Light / dark"><span class="half"></span></button>
+      <div id="account-box"></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><div class="loading">Loading…</div></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <footer class="foot">
+    <span id="foot-site">Agora</span> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> ·
+    <a href="/api/docs">API</a> · Every video is labelled AI-generated.
+  </footer>
+</body>
+</html>
